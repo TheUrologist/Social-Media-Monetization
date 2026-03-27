@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خريطة احتراف السوشيال ميديا | Social Media Masterplan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 350px;
+    max-height: 400px;
+}
+@media (min-width: 768px) {
+    .chart-container {
+        height: 400px;
+    }
+}
+.glass-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.gradient-text {
+    background: linear-gradient(to right, #38bdf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.workflow-step {
+    border-right: 4px solid #f472b6;
+}
+</style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-pink-500 selection:text-white">
+
+<nav class="sticky top-0 z-50 glass-card border-b border-slate-700 py-4 px-6 shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <h1 class="text-xl font-bold gradient-text">Creator Matrix</h1>
+        <div class="hidden md:flex space-x-6 space-x-reverse text-sm font-semibold text-slate-300">
+            <a href="#niches" class="hover:text-sky-400 transition">النيتش</a>
+            <a href="#platforms" class="hover:text-pink-400 transition">المنصات</a>
+            <a href="#ai-workflow" class="hover:text-emerald-400 transition">دورة الـ AI</a>
+            <a href="#ai-tools" class="hover:text-purple-400 transition">أدوات AI</a>
+            <a href="#monetization" class="hover:text-amber-400 transition">الأرباح</a>
+        </div>
+    </div>
+</nav>
+
+<header class="max-w-7xl mx-auto px-6 py-20 text-center">
+    <div class="inline-block p-3 rounded-full bg-slate-800 text-4xl mb-6 shadow-[0_0_30px_rgba(56,189,248,0.3)]">🚀</div>
+    <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+        خريطة احتراف <br> <span class="gradient-text">السوشيال ميديا</span>
+    </h1>
+    <p class="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+        دليلك الشامل عشان تبدأ من الصفر وتعمل إمبراطورية محتوى (YouTube, TikTok, Instagram). هنركز على المحتوى الإنجليزي (طبي، تاريخي، ديني) وازاي تستخدم الـ AI عشان تضاعف إنتاجك وأرباحك.
+    </p>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-10 space-y-24">
+
+    <section id="niches" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+            <h2 class="text-3xl font-bold mb-4 flex items-center text-sky-400">
+                <span class="text-3xl ml-3">🎯</span> تحليل النيتش (Niche Analysis)
+            </h2>
+            <p class="text-slate-300 mb-6 text-lg leading-relaxed">
+                اختيارك للمجال بيحدد سرعة نموك وقيمة الأرباح (RPM/CPM). المحتوى الإنجليزي بيستهدف جمهور قوة شرائية عالية، وده بيضاعف أرباحك.
+            </p>
+            <ul class="space-y-4 mb-8">
+                <li class="glass-card p-4 rounded-xl">
+                    <strong class="text-emerald-400 text-lg">الطبي (Medical):</strong> أرباح إعلانات خيالية (High CPM)، ثقة عالية، بس بيحتاج دقة ومصادر قوية.
+                </li>
+                <li class="glass-card p-4 rounded-xl">
+                    <strong class="text-amber-400 text-lg">التاريخي (Historical):</strong> محتوى Evergreen (عايش طول العمر)، نسبة احتفاظ (Retention) عالية جداً لو القصة حلوة.
+                </li>
+                <li class="glass-card p-4 rounded-xl">
+                    <strong class="text-sky-400 text-lg">الديني (Religious/Spiritual):</strong> جمهور ضخم وعنده ولاء، الـ CPM ممكن يكون أقل شوية بس بيتعوض بحجم المشاهدات (Volume).
+                </li>
+            </ul>
+        </div>
+        <div class="glass-card p-6 rounded-2xl shadow-2xl">
+            <h3 class="text-center text-slate-300 font-bold mb-4">مقارنة العائد المادي مقابل حجم الجمهور</h3>
+            <div class="chart-container">
+                <canvas id="nicheChart"></canvas>
+            </div>
+            <p class="text-sm text-center text-slate-500 mt-4">الشارت بيوضح التوازن بين العائد المادي لكل 1000 مشاهدة وحجم الجمهور المستهدف باللغة الإنجليزية.</p>
+        </div>
+    </section>
+
+    <section id="platforms" class="glass-card p-8 rounded-3xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-sky-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -z-10"></div>
+        
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4 text-pink-400 flex justify-center items-center">
+                <span class="text-3xl ml-3">⚔️</span> حرب المنصات (Platform Strategy)
+            </h2>
+            <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+                عشان تكسب، لازم تلعب اللعبة صح. كل منصة ليها خوارزميات (Algorithm) ونوع محتوى مفضل.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="chart-container">
+                <canvas id="platformRadarChart"></canvas>
+            </div>
+            <div class="space-y-6">
+                <div class="border border-slate-600 p-5 rounded-xl bg-slate-800/50">
+                    <div class="flex items-center mb-2">
+                        <span class="text-red-500 text-2xl ml-2">▶</span>
+                        <h4 class="text-xl font-bold">YouTube (The King)</h4>
+                    </div>
+                    <p class="text-sm text-slate-400">محرك بحث، الفيديوهات بتفضل تجيب مشاهدات وفلوس لسنين. الأفضل للفيديوهات الطويلة (Long-form) وأعلى أرباح إعلانات.</p>
+                </div>
+                <div class="border border-slate-600 p-5 rounded-xl bg-slate-800/50">
+                    <div class="flex items-center mb-2">
+                        <span class="text-sky-400 text-2xl ml-2">🎵</span>
+                        <h4 class="text-xl font-bold">TikTok (The Viral Machine)</h4>
+                    </div>
+                    <p class="text-sm text-slate-400">أسرع وصول للجمهور العضوي (Organic Reach). التركيز كله على الـ Hook في أول 3 ثواني. أرباح الإعلانات أقل بس ممتاز للرعاة (Sponsors).</p>
+                </div>
+                <div class="border border-slate-600 p-5 rounded-xl bg-slate-800/50">
+                    <div class="flex items-center mb-2">
+                        <span class="text-pink-500 text-2xl ml-2">📷</span>
+                        <h4 class="text-xl font-bold">Instagram Reels</h4>
+                    </div>
+                    <p class="text-sm text-slate-400">بناء مجتمع وتواصل مباشر. ممتاز لبيع المنتجات (Affiliate/Merch) وعمل شراكات مع العلامات التجارية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ai-workflow">
+        <h2 class="text-3xl font-bold mb-8 text-emerald-400 flex items-center">
+            <span class="text-3xl ml-3">🤖</span> دورة العمل بالذكاء الاصطناعي (AI Automation)
+        </h2>
+        <p class="text-slate-300 mb-10 text-lg">
+            إزاي تطلع فيديو كامل بجودة عالية وفي وقت قياسي من غير ما تظهر بوشك (Faceless Channel).
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card p-6 rounded-2xl border-t-4 border-t-sky-400 hover:-translate-y-2 transition duration-300">
+                <div class="text-4xl mb-4">📝</div>
+                <h3 class="text-xl font-bold text-white mb-2">1. السكربت (Script)</h3>
+                <p class="text-slate-400 text-sm">استخدم <strong>ChatGPT</strong> أو <strong>Claude</strong> لكتابة سكربت جذاب بالانجليزي. اطلب منه يستخدم تقنية الـ Hook & Retain.</p>
+            </div>
+            
+            <div class="glass-card p-6 rounded-2xl border-t-4 border-t-purple-400 hover:-translate-y-2 transition duration-300">
+                <div class="text-4xl mb-4">🎙️</div>
+                <h3 class="text-xl font-bold text-white mb-2">2. التعليق الصوتي</h3>
+                <p class="text-slate-400 text-sm">برامج زي <strong>ElevenLabs</strong> بتديك صوت بشري احترافي جداً ومحدش هيعرف انه AI. اختار صوت يشد ويدل على الثقة.</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl border-t-4 border-t-pink-400 hover:-translate-y-2 transition duration-300">
+                <div class="text-4xl mb-4">🎨</div>
+                <h3 class="text-xl font-bold text-white mb-2">3. الصور والفيديوهات</h3>
+                <p class="text-slate-400 text-sm">ولد صور خيالية بـ <strong>Midjourney</strong> أو <strong>Leonardo AI</strong> للمحتوى التاريخي والطبي. أو استخدم فيديوهات Stock مجانية.</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl border-t-4 border-t-amber-400 hover:-translate-y-2 transition duration-300">
+                <div class="text-4xl mb-4">✂️</div>
+                <h3 class="text-xl font-bold text-white mb-2">4. المونتاج (Editing)</h3>
+                <p class="text-slate-400 text-sm">استخدم <strong>CapCut</strong> عشان تعمل Auto-captions (كلام مكتوب على الشاشة) بشكل ديناميكي، وده بيعلي الـ Retention جداً.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="ai-tools" class="glass-card p-8 rounded-3xl relative overflow-hidden border-2 border-purple-500/30">
+        <div class="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-purple-900/20 to-sky-900/20 -z-10"></div>
+        
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold mb-4 text-purple-400 flex justify-center items-center">
+                <span class="text-3xl ml-3">🧠</span> أدوات الكريتورز الذكية (Powered by Gemini)
+            </h2>
+            <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+                عطلان ومش لاقي أفكار؟ استخدم الأدوات دي عشان تولد أفكار فيديوهات و "هوكات" بتخطف الانتباه باستخدام الذكاء الاصطناعي فوراً.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Tool 1: Hook Generator -->
+            <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-600">
+                <h3 class="text-xl font-bold text-white mb-4">🎣 صانع الهوكات (Hook Generator)</h3>
+                <p class="text-sm text-slate-400 mb-4">اكتب موضوع الفيديو، والـ AI هيكتبلك 3 مقدمات تخطف المشاهد في أول 3 ثواني.</p>
+                
+                <input type="text" id="hookTopicInput" placeholder="مثال: فوائد الصيام المتقطع..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white mb-4 focus:ring-2 focus:ring-purple-500 outline-none placeholder-slate-500">
+                
+                <button id="generateHooksBtn" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-3 px-4 rounded-lg hover:opacity-90 transition flex justify-center items-center">
+                    ولد هوكات خرافية ✨
+                </button>
+                
+                <div id="hookLoading" class="hidden text-center text-purple-400 my-4 text-sm font-bold animate-pulse">جاري التفكير وكتابة الهوكات...</div>
+                
+                <div id="hookResult" class="mt-4 text-sm text-slate-300 bg-slate-900/80 p-4 rounded-lg hidden whitespace-pre-wrap leading-relaxed border border-slate-700"></div>
+            </div>
+
+            <!-- Tool 2: Idea Generator -->
+            <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-600">
+                <h3 class="text-xl font-bold text-white mb-4">💡 مولد الأفكار والعناوين (Idea Generator)</h3>
+                <p class="text-sm text-slate-400 mb-4">اكتب مجالك (النيتش)، والـ AI هيقترح عليك 3 أفكار فيديوهات فيرال مع عناوين Clickbait حقيقية.</p>
+                
+                <input type="text" id="ideaNicheInput" placeholder="مثال: قصص تاريخية غامضة..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white mb-4 focus:ring-2 focus:ring-sky-500 outline-none placeholder-slate-500">
+                
+                <button id="generateIdeasBtn" class="w-full bg-gradient-to-r from-sky-500 to-emerald-500 text-white font-bold py-3 px-4 rounded-lg hover:opacity-90 transition flex justify-center items-center">
+                    اقترح أفكار فيرال ✨
+                </button>
+                
+                <div id="ideaLoading" class="hidden text-center text-sky-400 my-4 text-sm font-bold animate-pulse">جاري استكشاف أفكار مجنونة...</div>
+                
+                <div id="ideaResult" class="mt-4 text-sm text-slate-300 bg-slate-900/80 p-4 rounded-lg hidden whitespace-pre-wrap leading-relaxed border border-slate-700"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="monetization" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1 glass-card p-6 rounded-2xl shadow-2xl">
+            <h3 class="text-center text-slate-300 font-bold mb-4">تنويع مصادر الدخل</h3>
+            <div class="chart-container">
+                <canvas id="revenueDoughnutChart"></canvas>
+            </div>
+        </div>
+        <div class="order-1 lg:order-2">
+            <h2 class="text-3xl font-bold mb-4 text-amber-400 flex items-center">
+                <span class="text-3xl ml-3">💰</span> استراتيجية المكاسب (Monetization)
+            </h2>
+            <p class="text-slate-300 mb-6 text-lg leading-relaxed">
+                الاعتماد على إعلانات المشاهدات (AdSense) لوحده أكبر غلطة. المحترفين بيعملوا فلوس من مصادر تانية كتير بتضاعف الربح.
+            </p>
+            <div class="space-y-4">
+                <div class="flex items-start">
+                    <div class="bg-amber-400 text-slate-900 rounded-full w-8 h-8 flex items-center justify-center font-bold ml-4 shrink-0 mt-1">1</div>
+                    <div>
+                        <h4 class="font-bold text-lg">Sponsorships (الرعاة)</h4>
+                        <p class="text-sm text-slate-400">الشركات بتدفع مبالغ كبيرة عشان تعلن في فيديوهاتك لو جمهورك محدد (زي المجال الطبي أو التعليمي).</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-sky-400 text-slate-900 rounded-full w-8 h-8 flex items-center justify-center font-bold ml-4 shrink-0 mt-1">2</div>
+                    <div>
+                        <h4 class="font-bold text-lg">Affiliate Marketing (التسويق بالعمولة)</h4>
+                        <p class="text-sm text-slate-400">تحط لينكات لمنتجات في الوصف (كتب، أدوات طبية، كورسات) وتاخد عمولة على كل مبيعة.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-emerald-400 text-slate-900 rounded-full w-8 h-8 flex items-center justify-center font-bold ml-4 shrink-0 mt-1">3</div>
+                    <div>
+                        <h4 class="font-bold text-lg">Digital Products (منتجات رقمية)</h4>
+                        <p class="text-sm text-slate-400">تعمل كورس، كتاب إلكتروني (E-book)، أو استشارات مدفوعة وتبيعها لجمهورك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="glass-card p-8 rounded-3xl mb-12">
+        <h2 class="text-3xl font-bold mb-8 text-center text-white">
+            📈 سر الـ <span class="text-pink-400">Retention</span> (الاحتفاظ بالجمهور)
+        </h2>
+        <p class="text-center text-slate-400 max-w-2xl mx-auto mb-8">
+            الخوارزميات كلها بتدور على حاجة واحدة: إزاي تخلي المشاهد قاعد أطول فترة ممكنة. الشارت ده بيوضح شكل منحنى المشاهدات المثالي للفيديو الناجح.
+        </p>
+        <div class="chart-container" style="max-width: 900px;">
+            <canvas id="retentionChart"></canvas>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 text-center">
+            <div class="bg-slate-800/50 p-4 rounded-xl">
+                <h4 class="font-bold text-sky-400 mb-2">The Hook (أول 3 ثواني)</h4>
+                <p class="text-xs text-slate-300">ابنِ فضول قاتل. بلاش مقدمات طويلة، ادخل في الموضوع أو اطرح سؤال صادم.</p>
+            </div>
+            <div class="bg-slate-800/50 p-4 rounded-xl">
+                <h4 class="font-bold text-amber-400 mb-2">Pacing (الإيقاع)</h4>
+                <p class="text-xs text-slate-300">غير الكادر، ضيف نصوص (Captions)، مؤثرات صوتية كل 3-5 ثواني عشان المشاهد ميزهقش.</p>
+            </div>
+            <div class="bg-slate-800/50 p-4 rounded-xl">
+                <h4 class="font-bold text-emerald-400 mb-2">Payoff (النهاية)</h4>
+                <p class="text-xs text-slate-300">ادي المشاهد الخلاصة اللي وعدته بيها، واطلب منه يعمل اشتراك بطريقة ذكية مش تقليدية.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="border-t border-slate-800 bg-slate-900 py-8 text-center mt-12">
+    <p class="text-slate-500 font-bold">ابدأ دلوقتي.. الاستمرارية هي سر النجاح في السوشيال ميديا 🚀</p>
+</footer>
+
+<script>
+    // --- Gemini API Integration ---
+    const apiKey = "AIzaSyAkq_znTVzTpHa7oPKRXtLq3EJsp9VScW4"; // API Key will be provided by the runtime environment
+
+    async function fetchWithRetry(url, options, maxRetries = 5) {
+        let retries = 0;
+        let delay = 1000;
+        while (retries < maxRetries) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                return await response.json();
+            } catch (e) {
+                retries++;
+                if (retries >= maxRetries) throw e;
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+        }
+    }
+
+    async function callGemini(prompt) {
+        // تم تغيير الرابط ليستخدم النسخة العامة من النموذج المتاحة للمفاتيح الشخصية
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+        const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            systemInstruction: { parts: [{ text: "أنت خبير في السوشيال ميديا والتسويق الرقمي. أجب دائماً باللغة العربية (المصرية العامية المختلطة بمصطلحات إنجليزية تقنية كما يستخدمها صناع المحتوى المحترفين). كن مبدعاً، مختصراً، ومباشراً." }] }
+        };
+        const options = {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        };
+        
+        try {
+            const data = await fetchWithRetry(url, options);
+            return data.candidates?.[0]?.content?.parts?.[0]?.text || "حصلت مشكلة في التوليد، جرب تاني.";
+        } catch (error) {
+            console.error("Gemini API Error:", error);
+            return "عذراً، حدث خطأ في الاتصال بالذكاء الاصطناعي. يرجى المحاولة لاحقاً.";
+        }
+    }
+
+    // Hook Generator Logic
+    document.getElementById('generateHooksBtn').addEventListener('click', async () => {
+        const topic = document.getElementById('hookTopicInput').value.trim();
+        const resultDiv = document.getElementById('hookResult');
+        const loadingDiv = document.getElementById('hookLoading');
+        
+        if (!topic) {
+            alert("اكتب موضوع الفيديو الأول!");
+            return;
+        }
+
+        resultDiv.classList.add('hidden');
+        loadingDiv.classList.remove('hidden');
+
+        const prompt = `اكتب لي 3 "هوكات" (Hooks) قوية جداً تخطف الانتباه في أول 3 ثواني لفيديو قصير (Shorts/Reels/TikTok) عن الموضوع ده: "${topic}". خلي الهوكات دي صادمة أو بتلعب على الفضول عشان تعلي الـ Retention. استخدم تنسيق نقطي.`;
+        
+        const responseText = await callGemini(prompt);
+        
+        loadingDiv.classList.add('hidden');
+        resultDiv.textContent = responseText;
+        resultDiv.classList.remove('hidden');
+    });
+
+    // Idea Generator Logic
+    document.getElementById('generateIdeasBtn').addEventListener('click', async () => {
+        const niche = document.getElementById('ideaNicheInput').value.trim();
+        const resultDiv = document.getElementById('ideaResult');
+        const loadingDiv = document.getElementById('ideaLoading');
+        
+        if (!niche) {
+            alert("اكتب النيتش بتاعك الأول!");
+            return;
+        }
+
+        resultDiv.classList.add('hidden');
+        loadingDiv.classList.remove('hidden');
+
+        const prompt = `أنا صانع محتوى في نيتش "${niche}". اقترح لي 3 أفكار لفيديوهات قابلة جداً للانتشار (Viral). لكل فكرة اكتب عنوان جذاب جداً (Clickbait بس حقيقي) وسطرين شرح للفكرة وإزاي أنفذها. استخدم تنسيق واضح.`;
+        
+        const responseText = await callGemini(prompt);
+        
+        loadingDiv.classList.add('hidden');
+        resultDiv.textContent = responseText;
+        resultDiv.classList.remove('hidden');
+    });
+
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.family = "'Cairo', sans-serif";
+
+    function wrapLabel(label, limit = 16) {
+        if (label.length <= limit) return label;
+        const words = label.split(' ');
+        let lines = [];
+        let currentLine = '';
+        words.forEach(word => {
+            if ((currentLine + word).length > limit) {
+                if (currentLine) lines.push(currentLine.trim());
+                currentLine = word + ' ';
+            } else {
+                currentLine += word + ' ';
+            }
+        });
+        if (currentLine) lines.push(currentLine.trim());
+        return lines;
+    }
+
+    const commonTooltip = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        }
+    };
+
+    const nicheLabels = [
+        "Medical Content (محتوى طبي)", 
+        "Historical Stories (قصص تاريخية)", 
+        "Religious/Spiritual (ديني وروحي)"
+    ].map(l => wrapLabel(l));
+
+    new Chart(document.getElementById('nicheChart'), {
+        type: 'bar',
+        data: {
+            labels: nicheLabels,
+            datasets: [
+                {
+                    label: 'قوة الأرباح (RPM)',
+                    data: [95, 60, 40],
+                    backgroundColor: '#10b981',
+                    borderRadius: 6
+                },
+                {
+                    label: 'حجم الجمهور المحتمل',
+                    data: [70, 85, 95],
+                    backgroundColor: '#38bdf8',
+                    borderRadius: 6
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: commonTooltip,
+                legend: { position: 'bottom', labels: { color: '#e2e8f0' } }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    const platformLabels = [
+        "Reach (سرعة الانتشار)", 
+        "Lifespan (عمر الفيديو)", 
+        "Monetization (الربح المباشر)", 
+        "Sponsorships (فرص الرعاة)", 
+        "Community (بناء مجتمع)"
+    ].map(l => wrapLabel(l, 14));
+
+    new Chart(document.getElementById('platformRadarChart'), {
+        type: 'radar',
+        data: {
+            labels: platformLabels,
+            datasets: [
+                {
+                    label: 'YouTube',
+                    data: [70, 100, 95, 80, 85],
+                    borderColor: '#f43f5e',
+                    backgroundColor: 'rgba(244, 63, 94, 0.2)',
+                    pointBackgroundColor: '#f43f5e'
+                },
+                {
+                    label: 'TikTok',
+                    data: [100, 20, 40, 70, 60],
+                    borderColor: '#06b6d4',
+                    backgroundColor: 'rgba(6, 182, 212, 0.2)',
+                    pointBackgroundColor: '#06b6d4'
+                },
+                {
+                    label: 'Instagram',
+                    data: [80, 40, 30, 90, 95],
+                    borderColor: '#d946ef',
+                    backgroundColor: 'rgba(217, 70, 239, 0.2)',
+                    pointBackgroundColor: '#d946ef'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: commonTooltip,
+                legend: { position: 'bottom', labels: { color: '#e2e8f0' } }
+            },
+            scales: {
+                r: {
+                    angleLines: { color: 'rgba(255,255,255,0.1)' },
+                    grid: { color: 'rgba(255,255,255,0.1)' },
+                    pointLabels: { color: '#cbd5e1', font: { size: 11 } },
+                    ticks: { display: false, max: 100, min: 0 }
+                }
+            }
+        }
+    });
+
+    const revenueLabels = [
+        "YouTube AdSense (إعلانات)", 
+        "Sponsorships (الرعاة)", 
+        "Affiliate (عمولة)", 
+        "Digital Products (منتجات)"
+    ].map(l => wrapLabel(l));
+
+    new Chart(document.getElementById('revenueDoughnutChart'), {
+        type: 'doughnut',
+        data: {
+            labels: revenueLabels,
+            datasets: [{
+                data: [30, 40, 15, 15],
+                backgroundColor: ['#ef4444', '#f59e0b', '#10b981', '#8b5cf6'],
+                borderWidth: 0,
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: {
+                tooltip: commonTooltip,
+                legend: { position: 'right', labels: { color: '#e2e8f0', padding: 20 } }
+            }
+        }
+    });
+
+    const retentionLabels = ["0:00", "0:03 (Hook)", "0:30", "1:00", "3:00", "5:00", "End"].map(l => wrapLabel(l));
+
+    new Chart(document.getElementById('retentionChart'), {
+        type: 'line',
+        data: {
+            labels: retentionLabels,
+            datasets: [
+                {
+                    label: 'فيديو احترافي (High Retention)',
+                    data: [100, 85, 75, 70, 65, 60, 55],
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'فيديو عادي (ممل)',
+                    data: [100, 50, 30, 20, 15, 10, 5],
+                    borderColor: '#ef4444',
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    tension: 0.4,
+                    fill: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: commonTooltip,
+                legend: { position: 'top', labels: { color: '#e2e8f0' } }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: { display: true, text: 'نسبة بقاء المشاهدين %', color: '#94a3b8' },
+                    grid: { color: 'rgba(255,255,255,0.05)' }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
