@@ -177,7 +177,7 @@ AI       Do not generate. Build in the editor with the real logo.
 ## Needed before release
 
 - `[PLACEHOLDER: licence number]` and Ministry of Health approval for the ad
-- `[PLACEHOLDER: logo]` Arabic lockup, high resolution
+- Logo: done. Arabic lockup in `boards/logo/adaa-logo-arabic.png`
 - `[PLACEHOLDER: booking contact]` phone, WhatsApp or link
 - Doctor's sign-off on the script, including the privacy line
 - Written consent from anyone filmed; use staff or actors, not patients
